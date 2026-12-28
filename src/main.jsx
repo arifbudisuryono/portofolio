@@ -1,18 +1,14 @@
-import { StrictMode } from "react";
-import { createRoot, hydrateRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import "./index.css";
-import AppRoutes from "./Routes";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import { BrowserRouter } from 'react-router-dom'
+import AnimatedRoutes from './components/Elements/AnimatedRoutes'
 
-const root = document.getElementById("root");
-const app = (
+
+createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <AppRoutes />
+      <AnimatedRoutes />
     </BrowserRouter>
-  </StrictMode>
-);
-
-// Halaman portofolio sudah berisi HTML dari proses build; undangan belum.
-if (root.firstElementChild) hydrateRoot(root, app);
-else createRoot(root).render(app);
+  </StrictMode>,
+)

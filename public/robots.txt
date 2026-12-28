@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://www.arifbudisuryono.my.id/sitemap.xml
