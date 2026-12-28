@@ -25,21 +25,6 @@ const projects = [
     {
         num: "01",
         category: "Fullstack",
-        title: "JayraTrack",
-        description: "JayraTrack is a sales system with a QR code for every unit. Sales staff scan it to record a deal with the buyer, time and GPS location. I developed it using Next.js with the help of AI",
-        stack: [
-            {name: "Next.js"},
-            {name: "Prisma"},
-            {name: "PostgreSQL"},
-        ],
-        image: "../image/jayratrack-dashboard.webp",
-        colors: ["#14b8ae", "#005c5a"],
-        live: "",
-        github: "",
-    },
-    {
-        num: "02",
-        category: "Fullstack",
         title: "Point of Sale",
         description: "A point of sale and stock app for a business with more than one warehouse. It handles orders and quotations, and prints invoices, receipts and delivery notes",
         stack: [
@@ -53,7 +38,7 @@ const projects = [
         github: "",
     },
     {
-        num: "03",
+        num: "02",
         category: "Website & SEO",
         title: "Website guide",
         description: "An Indonesian-language site that helps small businesses choose a domain, hosting and website tools. I run it as a side project",
@@ -62,6 +47,21 @@ const projects = [
             {name: "SEO"},
         ],
         image: "",
+        live: "",
+        github: "",
+    },
+    {
+        num: "03",
+        category: "Fullstack",
+        title: "Sales System",
+        description: "A sales system with a QR code for every unit. Sales staff scan it to record a deal with the buyer, time and GPS location. I developed it using Next.js with the help of AI",
+        stack: [
+            {name: "Next.js"},
+            {name: "Prisma"},
+            {name: "PostgreSQL"},
+        ],
+        image: "../image/sales-system.webp",
+        colors: ["#14b8ae", "#005c5a"],
         live: "",
         github: "",
     },
