@@ -1,10 +1,17 @@
-import Page from "../components/Layouts/Page";
-import AboutSection from "../components/Layouts/AboutSection";
+import Header from "../components/Layouts/Header"
+import AboutSection from "../components/Layouts/AboutSection"
 
-const About = () => (
-  <Page>
-    <AboutSection />
-  </Page>
-);
+const About = () => {
+  return (
+    <>
+    <Header />
+    <section>
+      <div className="container mx-auto">
+        <AboutSection />
+      </div>
+    </section>
+    </>
+  )
+}
 
-export default About;
+export default About

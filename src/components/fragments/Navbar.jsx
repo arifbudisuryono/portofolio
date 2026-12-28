@@ -1,24 +1,39 @@
-import { NavLink } from "react-router-dom";
-import { navLinks } from "./navLinks";
+import { Link, useLocation } from 'react-router-dom'
 
-const Navbar = ({ className = "", onNavigate }) => (
-  <nav className={className} aria-label="Main">
-    {navLinks.map((link) => (
-      <NavLink
-        key={link.path}
-        to={link.path}
-        end
-        onClick={onNavigate}
-        className={({ isActive }) =>
-          `border-b-2 py-1 transition-colors duration-200 hover:text-primary ${
-            isActive ? "border-primary text-primary" : "border-transparent"
-          }`
-        }
-      >
-        {link.name}
-      </NavLink>
-    ))}
-  </nav>
-);
+export const Links = [
+    {
+        name: "home",
+        path: "/",
+    },
+    {
+        name: "about",
+        path: "/about",
+    },
+    {
+        name: "project",
+        path: "/project",
+    },
+    {
+        name: "contact",
+        path: "/contact",
+    },
+]
 
-export default Navbar;
+const Navbar = () => {
+    const location = useLocation();
+  return (
+    <nav className='flex gap-8'>
+        {Links.map((link, index) => (
+            <Link 
+            to={link.path} 
+            key={index}
+            className={`${location.pathname === link.path ? "text-primary border-b-2 border-primary capitalize" : ""} hover:text-primary capitalize transition-all duration-300`}
+            >
+                {link.name}
+            </Link>
+        ))}
+    </nav>
+  )
+}
+
+export default Navbar

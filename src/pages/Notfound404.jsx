@@ -1,17 +1,36 @@
+import Header from "../components/Layouts/Header"
+import { FaArrowLeft } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import Page from "../components/Layouts/Page";
 
-const Notfound = () => (
-  <Page className="flex flex-col items-center gap-6 md:min-h-[75vh] md:flex-row md:gap-14">
-    <img src="/image/404.webp" alt="" width="600" height="600" className="w-64 md:w-[420px]" />
-    <div className="text-center md:text-left">
-      <h1 className="text-4xl font-semibold text-primary md:text-5xl">Page not found</h1>
-      <p className="mt-4 mb-8 text-lg text-slate-300">The link may be wrong, or the page has moved.</p>
-      <Link to="/" className="btn btn-solid">
-        Back to home
-      </Link>
+const Notfound = () => {
+  return (
+    <>
+    <Header />
+    <div className="container mx-auto">
+      <div className="min-h-[80vh] flex flex-col md:flex-row items-center">
+        <div className="w-full md:w-[450px]">
+          <img src="../image/404.png" alt="" />
+        </div>
+        <div className="md:ml-15">
+          <h1 className="text-[120px] lg:text-[200px] font-extrabold text-primary text-center md:text-start">404</h1>
+          <p className="uppercase text-xl lg:text-2xl lg:font-bold text-center md:text-start">we couldn't find what you're looking for.</p>
+          <div className="flex items-center justify-center md:justify-start gap-2 m-3">
+            <Link to={"/"}>
+              <div className="bg-primary text-hitam w-[30px] h-[30px] flex items-center justify-center rounded-full lg:w-[50px] lg:h-[50px] hover:bg-[#37AFE1]">
+                <FaArrowLeft size={20}/>
+              </div>
+            </Link>
+            <Link to={"/"}>
+              <div className="uppercase bg-primary w-[200px] h-[30px] flex items-center hover:bg-[#37AFE1] justify-center rounded-full text-hitam font-semibold lg:w-[300px] lg:h-[50px] lg:text-[22px] lg:font-bold">
+                <p>back to homepage</p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
-  </Page>
-);
+    </>
+  )
+}
 
-export default Notfound;
+export default Notfound
