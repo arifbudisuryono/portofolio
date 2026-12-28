@@ -1,49 +1,46 @@
-import { motion } from "framer-motion"
-import { FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import { FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
+import { WHATSAPP } from "../../site";
 
 const CTAList = [
     {
-        icon: <FaPhoneAlt size={20}/>,
-        name: "phone",
-        contact: "(+62) 856 4242 1457"
+        icon: <FaWhatsapp size={20}/>,
+        name: "WhatsApp",
+        contact: "+62 856 4242 1457",
+        href: `https://wa.me/${WHATSAPP}`
     },
     {
         icon: <MdOutlineEmail size={20}/>,
-        name: "email",
+        name: "Email",
         contact: "arifmaldini22@gmail.com"
     },
     {
         icon: <FaMapMarkerAlt size={20}/>,
-        name: "address",
+        name: "Location",
         contact: "Sragen, Indonesia"
     }
 ]
 
-const CTA = () => {
-  return (
-    <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.1, duration: 0.4, ease: "easeInOut" }}
-        className="mb-10 md:mb-10 order-2 lg:w-1/2">
-        <div className="flex flex-col gap-3 md:gap-6">
-            {
-                CTAList.map((item, index) => (
-                    <div key={index} className="flex gap-4 md:gap-8 items-center">
-                        <div className="p-4 bg-[#272748] text-primary ">
-                            {item.icon}
-                        </div>
-                        <div className="">
-                            <p className="text-slate-400">{item.name}</p>
-                            <p className="font-semibold">{item.contact}</p>
-                        </div>
-                    </div>
-                ))
-            }
+const CTA = () => (
+  <ul className="mt-10 flex flex-col gap-5">
+    {CTAList.map((item) => (
+      <li key={item.name} className="flex items-center gap-4">
+        <span className="bg-panel p-4 text-primary" aria-hidden="true">
+          {item.icon}
+        </span>
+        <div className="min-w-0">
+          <p className="text-slate-400">{item.name}</p>
+          {item.href ? (
+            <a href={item.href} className="font-semibold underline underline-offset-4 hover:text-primary">
+              {item.contact}
+            </a>
+          ) : (
+            <p className="font-semibold break-words">{item.contact}</p>
+          )}
         </div>
-    </motion.div>
-  )
-}
+      </li>
+    ))}
+  </ul>
+);
 
-export default CTA
+export default CTA;

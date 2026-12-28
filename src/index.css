@@ -1,35 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@100;400;600;700&display=swap');
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
 @import "tailwindcss";
 
 @theme {
   --color-primary: #0ef;
+  --color-primary-dim: #37afe1;
   --color-hitam: #1c1c22;
+  --color-panel: #272748;
   --font-display: "Poppins", sans-serif;
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 960px;
-
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from: { height: 0 },
-    to { height: var(--radix-accordion-content-height) }
-  }
-
-  @keyframes accordion-up {
-    from: { height: var(--radix-accordion-content-height) },
-    to { height: 0 }
-  }
 }
 
 body {
-  @apply font-display bg-[#1c1c22] text-white;
+  @apply font-display bg-hitam text-white;
 }
 
-
 .container {
-  @apply mx-auto px-4 lg:px-14;
+  @apply mx-auto px-5 lg:px-14;
+}
+
+:focus-visible {
+  outline: 2px solid #0ef;
+  outline-offset: 4px;
+}
+
+.btn {
+  @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-primary px-6 font-semibold transition-colors duration-200;
+}
+
+.btn-solid {
+  @apply bg-primary text-hitam hover:border-primary-dim hover:bg-primary-dim;
+}
+
+.btn-outline {
+  @apply hover:bg-primary hover:text-hitam;
+}
+
+.field {
+  @apply w-full rounded border border-slate-500 bg-hitam px-3 py-2.5 text-white;
+}
+
+/* Cincin di sekeliling foto */
+.ring-spin {
+  transform-origin: center;
+  animation: ring-spin 40s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin {
+    animation: none;
+  }
 }
 
 /* Custom Scrollbar */
@@ -41,4 +70,3 @@ body {
   background: #0ef;
   border-radius: 10px;
 }
-
