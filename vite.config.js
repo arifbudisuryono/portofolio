@@ -1,17 +1,19 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { resolve } from 'path'
+import { fileURLToPath } from 'node:url'
+
+const file = (name) => fileURLToPath(new URL(name, import.meta.url))
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
-  build: {
+  build: isSsrBuild ? { copyPublicDir: false } : {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        wedding: resolve(__dirname, 'wedding.html')
+        main: file('./index.html'),
+        wedding: file('./wedding.html')
       }
     }
   }
-})
+}))
