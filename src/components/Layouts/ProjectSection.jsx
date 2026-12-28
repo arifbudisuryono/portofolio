@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import "swiper/css";
 import ButtonSlider from "../Elements/ButtonSlider";
 
+// colors: warna paling mencolok dari tampilan proyek, dipakai sebagai latar gambarnya
 const projects = [
     // {
     //     num: "01",
@@ -32,6 +33,7 @@ const projects = [
             {name: "PostgreSQL"},
         ],
         image: "../image/jayratrack-dashboard.webp",
+        colors: ["#14b8ae", "#005c5a"],
         live: "",
         github: "",
     },
@@ -46,6 +48,7 @@ const projects = [
             {name: "Alpine.js"},
         ],
         image: "../image/pos-dashboard.webp",
+        colors: ["#ff8a3d", "#d9480f"],
         live: "",
         github: "",
     },
@@ -71,7 +74,8 @@ const projects = [
             {name: "CodeIgniter 3"},
             {name: "Bootstrap"},
         ],
-        image: "../image/rental.png",
+        image: "../image/rental-store.webp",
+        colors: ["#e8453c", "#8a1212"],
         live: "",
         github: "https://github.com/arifbudisuryono/rental_mobil",
     },
@@ -84,7 +88,8 @@ const projects = [
             {name: "ReactJS"},
             {name: "TailwindCSS"},
         ],
-        image: "../image/porto.png",
+        image: "../image/porto-home.webp",
+        colors: ["#00e4fc", "#0062c8"],
         live: "https://www.arifbudisuryono.my.id/",
         github: "https://github.com/arifbudisuryono/portofolio",
     },
@@ -166,12 +171,13 @@ const ProjectSection = () => {
                     >
                     {projects.map((project, index) => {
                         return <SwiperSlide key={index}>
-                            <div className="h-[400px] relative flex justify-center items-center bg-pink-50/20">
-                            {/* overlay */}
-                            <div className="absolute top-0 bottom-0 w-full h-full bg-black/10 z-10"></div>
+                            <div
+                                className="h-[260px] md:h-[400px] relative flex justify-center items-center px-12 py-6 md:px-8 bg-pink-50/20"
+                                style={project.colors && { background: `linear-gradient(135deg, ${project.colors[0]}, ${project.colors[1]})` }}
+                            >
                             {/* image */}
                             {project.image
-                                ? <img src={project.image} alt="" className="w-full h-full object-cover"/>
+                                ? <img src={project.image} alt="" className="max-w-full max-h-full rounded-lg shadow-[0_18px_40px_rgba(0,0,0,0.45)]"/>
                                 : <BsGlobe2 className="text-primary text-[120px]"/>}
                             </div>
                         </SwiperSlide>
