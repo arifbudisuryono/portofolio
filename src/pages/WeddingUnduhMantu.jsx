@@ -8,7 +8,6 @@ import WeddingMempelai from '../components/Layouts/WeddingMempelai';
 import WeddingEvent from '../components/Layouts/WeddingEvent';
 import WeddingStory from '../components/Layouts/WeddingStory';
 import WeddingGallery from '../components/Layouts/WeddingGallery';
-import WeddingGift from '../components/Layouts/WeddingGift';
 import WeddingClosing from '../components/Layouts/WeddingClosing';
 import WeddingRsvpSection from '../components/Layouts/WeddingRsvpSection';
 
@@ -166,7 +165,6 @@ const WeddingUnduhMantu = () => {
             <WeddingEvent />
             <WeddingStory />
             <WeddingGallery />
-            <WeddingGift />
             <WeddingRsvpSection namaTamuDefault={namaTamuFormatted} />
             <WeddingClosing />
             </div>

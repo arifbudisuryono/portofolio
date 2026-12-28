@@ -30,7 +30,7 @@ export const pages = {
   "/project": {
     title: "Projects | Arif Budi Suryono",
     description:
-      "Web projects by Arif Budi Suryono, including a car rental app built with CodeIgniter 3 and a React portfolio.",
+      "Web projects by Arif Budi Suryono, including a QR-based sales system in Next.js and a point of sale app in Laravel.",
   },
   "/contact": {
     title: "Contact | Arif Budi Suryono",
@@ -60,8 +60,36 @@ export const education = [
   },
 ];
 
-// Tambah proyek baru dengan menyalin satu blok. Isi `live: "https://..."` jika ada demo online.
+// Tambah proyek baru dengan menyalin satu blok. `images`, `note`, `live` dan `github` boleh dikosongkan.
 export const projects = [
+  {
+    title: "JayraTrack",
+    description:
+      "An internal sales system for teams selling in the field. Every unit gets its own QR code. Sales staff scan it to record a deal, and the app saves the buyer, the time and the GPS location. Managers see stock, sales history and a map of sales, with access set by role. Built with the help of AI.",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS"],
+    images: [
+      { src: "/image/jayratrack-dashboard.webp", alt: "JayraTrack dashboard with stock, revenue and latest transactions", w: 1000, h: 667 },
+      { src: "/image/jayratrack-qr.webp", alt: "JayraTrack item page with a QR code for each unit in stock", w: 1000, h: 667 },
+    ],
+    note: "Internal app, shown with sample data.",
+  },
+  {
+    title: "Point of sale and stock app",
+    description:
+      "A sales app for a business with more than one warehouse. Staff create orders or quotations, stock is updated with each sale, and the dashboard warns when an item runs low. It prints invoices, receipts and delivery notes.",
+    stack: ["Laravel 12", "Blade", "Alpine.js", "Tailwind CSS"],
+    images: [
+      { src: "/image/pos-dashboard.webp", alt: "Point of sale dashboard with today's revenue, recent sales and low stock items", w: 1000, h: 667 },
+      { src: "/image/pos-order.webp", alt: "New order screen with a product list and order total", w: 1000, h: 667 },
+    ],
+    note: "Private app, shown with sample data.",
+  },
+  {
+    title: "Website guide for small businesses",
+    description:
+      "An Indonesian-language site that helps small businesses choose a domain, hosting and website tools. I run it as a side project.",
+    stack: ["Content", "SEO"],
+  },
   {
     title: "Car rental app",
     description:
