@@ -40,7 +40,7 @@ const projects = [
     {
         num: "02",
         category: "Website & SEO",
-        title: "Website guide",
+        title: "Website Guide",
         description: "An Indonesian-language site that helps small businesses choose a domain, hosting and website tools. I run it as a side project",
         stack: [
             {name: "Content"},
@@ -67,9 +67,54 @@ const projects = [
     },
     {
         num: "04",
+        category: "Work project",
+        title: "Courier Integration",
+        description: "J&T Express integration inside a manufacturing company's ERP. It creates and cancels orders, checks rates, tracks parcels and shows delivery status on a dashboard. Built with the help of AI",
+        stack: [
+            {name: "PHP"},
+            {name: "MySQL"},
+            {name: "J&T API"},
+        ],
+        image: "../image/courier-dashboard.jpg",
+        colors: ["#8b7cff", "#4434b8"],
+        live: "",
+        github: "",
+    },
+    {
+        num: "05",
+        category: "Work project",
+        title: "Receivables Dashboard",
+        description: "A dashboard for accounts receivable in the same ERP. It shows invoice aging, DSO, collection effectiveness and follow-up per person in charge, with drill-down and Excel export. Built with the help of AI",
+        stack: [
+            {name: "PHP"},
+            {name: "MySQL"},
+            {name: "DataTables"},
+        ],
+        image: "../image/receivables-dashboard.jpg",
+        colors: ["#3f6fb5", "#1e3a5f"],
+        live: "",
+        github: "",
+    },
+    {
+        num: "06",
+        category: "Work project",
+        title: "Fleet Monitoring",
+        description: "Vehicle tracking from GPS devices, plus a warehouse TV dashboard with conveyor status and CCTV video. Built with the help of AI",
+        stack: [
+            {name: "PHP"},
+            {name: "FMC920 GPS"},
+            {name: "go2rtc"},
+        ],
+        image: "../image/fleet-monitoring.jpg",
+        colors: ["#34c27b", "#0f6b43"],
+        live: "",
+        github: "",
+    },
+    {
+        num: "07",
         category: "Fullstack",
-        title: "Project 1",
-        description: "This Project I developed using the CodeIgniter framework during college",
+        title: "Car Rental",
+        description: "A car rental website with online booking, payment confirmation and an admin panel. I built it with CodeIgniter during college",
         stack: [
             {name: "CodeIgniter 3"},
             {name: "Bootstrap"},
@@ -80,10 +125,10 @@ const projects = [
         github: "https://github.com/arifbudisuryono/rental_mobil",
     },
     {
-        num: "05",
+        num: "08",
         category: "Frontend",
-        title: "Project 2",
-        description: "This Project is my portofolio, which I developed using ReactJS and TailwindCSS libraries with the help of AI",
+        title: "Portfolio",
+        description: "My personal portfolio website, which I developed using ReactJS and TailwindCSS with the help of AI",
         stack: [
             {name: "ReactJS"},
             {name: "TailwindCSS"},
@@ -119,8 +164,11 @@ const ProjectSection = () => {
                     <div className="text-8xl leading-none font-extrabold">
                         {project.num}
                     </div>
-                    {/* project category */}
-                    <h2 className="text-4xl font-bold leading-none">{project.category}</h2>
+                    {/* project title */}
+                    <div className="flex flex-col gap-2">
+                        <span className="text-sm uppercase tracking-widest text-primary">{project.category}</span>
+                        <h2 className="text-4xl font-bold leading-tight">{project.title}</h2>
+                    </div>
                     {/* project desc */}
                     <p className="text-slate-300">{project.description}</p>
                     {/* project stack */}
